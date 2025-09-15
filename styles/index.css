@@ -71,3 +71,28 @@ nav a {
     /* text-decoration: none; */
     display: inline-block;
 }
+
+/*spinnner*/
+#spun {
+    position: relative;
+    display: inline-block;
+    color: red;
+    vertical-align: bottom;
+    overflow: hidden;
+    height: 1.2em;
+}
+
+.spinningItem {
+    display: block;
+    animation: anim 5s infinite ease;
+}
+
+@keyframes anim {
+    0%, 5%    { transform: translateY(0%); }     /* pause on Programmer */
+    20%, 25%   { transform: translateY(-100%); }  /* pause on Designer */
+    40%, 45%   { transform: translateY(-200%); }  /* pause on Web Developer */
+    60%, 65%   { transform: translateY(-300%); }  /* pause on Game Developer */
+    80%, 90%   { transform: translateY(-400%); }  /* pause on duplicate Programmer */
+    99.999%   { transform: translateY(-400%); }  /* pause on duplicate Programmer */
+    100%       { transform: translateY(0%); }     /* snap back to real Programmer */
+}
