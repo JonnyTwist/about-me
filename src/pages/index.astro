@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectList from '../components/ProjectList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = await getCollection('projects', ({ data }) => !data.draft);
+const featuredProjects = projects.filter(({ data }) => data.featured);
+const additionalProjects = projects.filter(({ data }) => !data.featured);
+---
+
+<BaseLayout
+  title="Portfolio · Software development"
+  description="A personal portfolio for a BCIT Computer Systems Technology graduate."
+>
+  <section class="hero" id="intro" aria-labelledby="intro-title">
+    <p class="section-label">A portfolio in progress</p>
+    <h1 id="intro-title">Recent BCIT Computer Systems Technology graduate, looking for software development opportunities.</h1>
+    <p class="hero-note">A place for projects, ideas, and the occasional well-placed semicolon.</p>
+    <a class="text-link" href="#projects">Explore the portfolio <span aria-hidden="true">↓</span></a>
+  </section>
+
+  <section class="content-section" id="projects" aria-labelledby="featured-title">
+    <div class="section-heading">
+      <p class="section-label">Selected work</p>
+      <h2 id="featured-title">Featured projects</h2>
+    </div>
+    {
+      featuredProjects.length > 0 ? (
+        <ProjectList projects={featuredProjects} />
+      ) : (
+        <p class="empty-state">No featured projects have been added yet.</p>
+      )
+    }
+  </section>
+
+  <section class="content-section" aria-labelledby="additional-title">
+    <div class="section-heading">
+      <p class="section-label">More experiments</p>
+      <h2 id="additional-title">Additional projects</h2>
+    </div>
+    {
+      additionalProjects.length > 0 ? (
+        <ProjectList projects={additionalProjects} />
+      ) : (
+        <p class="empty-state">No additional projects have been added yet.</p>
+      )
+    }
+  </section>
+
+  <section class="content-section" id="about" aria-labelledby="about-title">
+    <div class="section-heading">
+      <p class="section-label">A little context</p>
+      <h2 id="about-title">About</h2>
+    </div>
+    <div class="section-copy">
+      <p>
+        I recently graduated from BCIT’s Computer Systems Technology program and am looking for
+        software development opportunities.
+      </p>
+      <p>
+        This site is the starting point for sharing project work and technical interests as they’re
+        ready.
+      </p>
+    </div>
+  </section>
+
+  <section class="content-section" id="skills" aria-labelledby="skills-title">
+    <div class="section-heading">
+      <p class="section-label">Tools of the trade</p>
+      <h2 id="skills-title">Skills</h2>
+    </div>
+    <p class="empty-state">Skills will be added alongside project details.</p>
+  </section>
+
+  <section class="content-section contact-section" id="contact" aria-labelledby="contact-title">
+    <div class="section-heading">
+      <p class="section-label">Say hello</p>
+      <h2 id="contact-title">Contact</h2>
+    </div>
+    <p class="empty-state">Contact details will be added here.</p>
+  </section>
+</BaseLayout>

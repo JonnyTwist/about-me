@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title={`${project.data.title} · Portfolio`} description={project.data.description}>
+  <article class="project-detail">
+    <a class="back-link" href={`${base}#projects`}>← Back to projects</a>
+    <header class="project-detail-header">
+      <p class="section-label">Project</p>
+      <h1>{project.data.title}</h1>
+      <p class="project-lede">{project.data.description}</p>
+      {
+        project.data.technologies.length > 0 && (
+          <p class="project-technologies">
+            {project.data.technologies.join(' · ')}
+          </p>
+        )
+      }
+    </header>
+    <div class="project-body">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<ul class="project-list">
+  {
+    projects.map((project) => (
+      <li>
+        <a class="project-link" href={`${base}projects/${project.id}/`}>
+          <span class="project-title">{project.data.title}</span>
+          <span class="project-description">{project.data.description}</span>
+          {
+            project.data.technologies.length > 0 && (
+              <span class="project-technologies">
+                {project.data.technologies.join(' · ')}
+              </span>
+            )
+          }
+        </a>
+      </li>
+    ))
+  }
+</ul>
