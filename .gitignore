@@ -6,3 +6,10 @@ dist/
 .astro/
 coverage/
 *.tsbuildinfo
+
+#AI Skills
+skills-lock.json
+.agents/
+
+#project details
+project-research/

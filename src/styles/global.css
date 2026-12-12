@@ -8,6 +8,7 @@
   --portfolio-text: #f4f7fa;
   --portfolio-muted: #b7c7ce;
   --portfolio-border: #1d3942;
+  --portfolio-video-overlay: rgb(0 0 0 / 72%);
 }
 
 @theme inline {
@@ -202,6 +203,15 @@ main,
   text-decoration: none;
 }
 
+.project-thumbnail {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 0.75rem;
+  background: var(--portfolio-surface);
+  object-fit: cover;
+}
+
 .project-title {
   font-size: 1.15rem;
   font-weight: 650;
@@ -263,6 +273,106 @@ main,
   padding-top: 2rem;
 }
 
+.project-media {
+  max-width: 64rem;
+  margin: 2rem 0;
+}
+
+.project-media video,
+.project-media img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--portfolio-border);
+  background: var(--portfolio-surface);
+}
+
+.project-media video {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.project-video-frame {
+  position: relative;
+  isolation: isolate;
+}
+
+.project-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: clamp(4.5rem, 9vw, 6.5rem);
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--portfolio-border);
+  border-radius: 50%;
+  background: var(--portfolio-video-overlay);
+  color: var(--portfolio-text);
+  cursor: pointer;
+}
+
+.project-video-play:hover {
+  background: var(--portfolio-accent);
+  color: var(--portfolio-background);
+}
+
+.project-video-play:focus-visible {
+  outline: 3px solid var(--portfolio-accent);
+  outline-offset: 4px;
+}
+
+.project-video-play svg {
+  width: 2rem;
+  height: 2rem;
+  margin-left: 0.2rem;
+}
+
+.project-video-play[hidden] {
+  display: none;
+}
+
+.project-media img {
+  height: auto;
+}
+
+.project-media figcaption {
+  margin-top: 0.65rem;
+  color: var(--portfolio-muted);
+  font-size: 0.9rem;
+}
+
+.project-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.project-resources {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--portfolio-border);
+}
+
+.project-resources h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.project-resources ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.project-resources a {
+  color: var(--portfolio-accent);
+}
+
 .project-body :first-child {
   margin-top: 0;
 }
@@ -296,6 +406,10 @@ main,
   .content-section {
     grid-template-columns: 1fr;
     gap: 1.25rem;
+  }
+
+  .project-media {
+    margin-block: 1.5rem;
   }
 
   .hero {
