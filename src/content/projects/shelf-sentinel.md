@@ -39,6 +39,15 @@ The goal is to assist human investigation, not automatically determine whether s
 
 The system processes video through several stages:
 
+<figure class="project-inline-media project-inline-media--workflow">
+  <img
+    src="../../assets/projects/shelf-sentinel/agent_shelf_sentinel.png"
+    alt="Shelf Sentinel workflow: video is processed by YOLO11n-Pose and ByteTrack, converted into zone events, and either skips model review or proceeds through selected frames, Gemini, a guardrail, and case review."
+    loading="lazy"
+  />
+  <figcaption>From video to a human-reviewable case. Ordinary visits can bypass the model-analysis branch.</figcaption>
+</figure>
+
 ### 1. Person detection and tracking
 
 YOLO11n-Pose detects people and estimates body keypoints, while ByteTrack associates detections across frames. This provides the system with approximate person locations and movement over time.
@@ -56,6 +65,15 @@ Instead, the system uses detected events to identify relevant portions of a reco
 ### 4. AI-assisted investigation
 
 A LangGraph workflow coordinates the investigation and sends selected, face-blurred frames to a Gemini vision model. The model is asked to return structured observations tied to specific frames.
+
+<figure class="project-inline-media project-inline-media--privacy">
+  <img
+    src="../../assets/projects/shelf-sentinel/face_blurring.png"
+    alt="Four camera views shown before and after face blurring: the unblurred views are on the left and the blurred views are on the right."
+    loading="lazy"
+  />
+  <figcaption>Before and after face blurring, with front, side, and rear views. The left column shows original frames; the right shows the blurred result.</figcaption>
+</figure>
 
 ### 5. Evidence review
 
