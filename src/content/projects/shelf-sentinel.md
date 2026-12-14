@@ -1,6 +1,6 @@
 ---
 title: Shelf Sentinel
-description: An agentic incident investigator for small retail stores. Using YOLO detection plus a LangGraph case agent we turn suspicious visits into an evidence-backed case summary for human review.
+description: An agentic video-based retail incident investigation prototype that combines computer vision and AI to organize potentially suspicious interactions into cases for human review.
 featured: true
 draft: false
 technologies:
@@ -17,43 +17,96 @@ introMedia:
   src: assets/projects/shelf-sentinel/full_project_info_and_demo.mp4
   poster: assets/projects/shelf-sentinel/thumbnail3.png
   alt: Three-minute project presentation and demonstration of Shelf Sentinel.
-  caption: Project introduction, system demonstration, challenges, and next steps.
+  caption: An overview of the project, its workflow, and a demonstration of the prototype.
 thumbnail:
   src: assets/projects/shelf-sentinel/thumbnail3.png
-  alt: Shelf Sentinel live view with a tracked person, marked store zones, and a latest-case panel.
+  alt: ShelfSentinel live video analysis interface showing a tracked person and retail zones.
 ---
 
-## The project
+## Overview
 
-Shelf Sentinel is a team-built prototype for helping small-store operators review potentially suspicious shelf interactions. A shelf reach on its own is ambiguous: someone may pick up an item, compare it, return it, or take it toward checkout. The system looks at a visit as a sequence and prepares a timestamped case for a person to review. It is a review aid, not an automated theft finding.
+ShelfSentinel is a team-built prototype exploring how AI can help small retailers investigate potentially suspicious activity in security footage.
 
-[View the team repository on GitHub](https://github.com/aasmy/shelfsentinel). TODO: confirm this is the intended public repository and matches the project version described here.
+A customer reaching for a shelf is not inherently suspicious. They might be comparing products, picking something up, or returning an item. The challenge is understanding what happens across an interaction rather than judging a single movement.
 
-## How the workflow fits together
+Our approach combines computer vision with an AI investigation workflow. It identifies relevant interactions, selects portions of the footage for closer inspection, and organizes the resulting findings into a case that a person can review.
 
-The video pipeline uses local YOLO11n-Pose detection and ByteTrack tracking to follow people and estimate body keypoints. Shelf, counter, and exit zones provide context. The event logic records shelf reaches and departures, a hand-to-body cue, counter visits, and exits. The zones can be drawn for a camera layout; the report also describes model-suggested zone placement.
+The goal is to assist human investigation, not automatically determine whether someone has stolen something.
 
-An ordinary visit can bypass model analysis. When a sequence needs closer review, a LangGraph workflow selects short windows around relevant events. Selected frames are face-blurred before being sent to a vision-language model. The workflow requests structured action claims tied to supplied frames, then checks that claims and citations meet its guardrails. Accepted evidence is assembled into a case with a level and timestamps. A Streamlit dashboard lets a person inspect the case and decide what to do with it.
+[View the team repository on GitHub](https://github.com/aasmy/shelfsentinel).
+
+## How it works
+
+The system processes video through several stages:
+
+### 1. Person detection and tracking
+
+YOLO11n-Pose detects people and estimates body keypoints, while ByteTrack associates detections across frames. This provides the system with approximate person locations and movement over time.
+
+### 2. Zone and event detection
+
+Defined shelf, counter, and exit zones provide context for interpreting movement. The system uses pose information and event logic to identify interactions such as reaching toward a shelf and leaving it.
+
+### 3. Selective video analysis
+
+One of our design constraints was to use free-tier LLM services. This meant we needed to be careful about API usage and avoid sending entire video recordings for analysis.
+
+Instead, the system uses detected events to identify relevant portions of a recording. The investigation workflow selects frames around those interactions and sends only the necessary visual evidence for further analysis. Ordinary shopping sequences can bypass additional model analysis, helping reduce unnecessary API calls.
+
+### 4. AI-assisted investigation
+
+A LangGraph workflow coordinates the investigation and sends selected, face-blurred frames to a Gemini vision model. The model is asked to return structured observations tied to specific frames.
+
+### 5. Evidence review
+
+A guardrail checks the returned claims, including their supported claim types and frame references. The accepted findings are assembled into an investigation case with timestamps, a summary, and a review status.
+
+The resulting cases can be stored in SQLite and presented through a Streamlit dashboard for human review.
 
 ## My contributions
 
-The project notes attribute these areas to my work: shelf, counter, and exit event generation; drawing and saving zones; an aspect-ratio bug fix; database setup; initial dashboard design; and extensive testing, bug reporting, and fixes. The report describes the event, storage, and dashboard behavior as part of the team system. The exact boundaries of my implementation and which fixes I personally made still need confirmation in the draft TODOs below.
+My work focused on the event-detection logic and the supporting application features that connect video analysis to the investigation workflow.
 
-## Engineering challenges and lessons
+- **Event detection:** Implemented shelf, counter, and exit event-generation logic to give the investigation workflow more context about a person's interactions.
+- **Zone configuration:** Worked on the tooling for drawing and saving camera-specific zones, allowing the system to be configured for different mock-store layouts.
+- **Testing and debugging:** Tested video-processing and event-detection behavior, investigated edge cases, and contributed fixes to improve reliability.
+- **Database integration:** Worked on integrating SQLite to persist investigation cases and their associated information.
+- **Dashboard development:** Contributed to the initial Streamlit dashboard and its frontend interface for displaying and reviewing investigation cases.
+- **Documentation and coordination:** Helped document the application and coordinate development and integration work across the team.
 
-One reported failure case was a resting arm near a pocket being interpreted as concealment. The team changed the cue to consider only the reaching hand and adjusted the prompt. This illustrates why a pose heuristic is useful for selecting footage to inspect but cannot establish that an item was hidden; the report says a concealment claim must be supported by visual evidence.
+The project was developed collaboratively, with the team sharing responsibility for integrating and testing the overall system.
 
-The report also describes quota or overload issues, tracking IDs changing after occlusion, and the effects of camera angle and zone placement. These observations informed the team's discussion of clearer evidence summaries, quota-aware scheduling, and broader evaluation. They are limitations and next steps, not evidence that the prototype is ready for unattended use.
+## Engineering challenges
 
-## Evaluation and limitations
+### Interpreting movement is harder than detecting it.
 
-The poster reports 22 of 22 scripted scenarios passing with a fake model, while the report describes synthetic scenario tests and gives a repository snapshot count of 121 test functions. For exploratory webcam use, the report records 17 visits across two sessions and 36 model calls; 10 visits were inconclusive because of quota or overload, and one was inconclusive because of visibility. These are small, exploratory results, not a real-store accuracy or performance benchmark.
+Pose estimation can identify approximate body positions, but it cannot reliably determine what someone is doing. For example, a hand resting near a pocket can resemble a concealment gesture. We refined the event-selection logic and investigation instructions to reduce reliance on ambiguous movement cues.
 
-The team's stated limitations include a single camera in a mock store, a small staged scenario set tested by the three team members, sensitivity to camera angle and occlusion, and dependency on model-provider availability. Face blurring and behavior-focused prompts address some privacy and bias concerns, but the report does not claim they establish fairness or deployment readiness.
+### Tracking is not always continuous
 
-## Draft TODOs to resolve
+Occlusion, camera positioning, and changes in visibility can cause tracking IDs to break or become unreliable. This makes it difficult to associate events across an entire interaction.
 
-- Confirm the exact individual contribution scope, especially database setup, initial dashboard design, and which bug fixes were mine.
-- Reconcile the poster's 117 total tests, its 22/22 scripted scenarios, and the report's 121 test functions. Confirm which repository snapshot and test definition each count refers to.
-- Reconcile Gemini 3.6 Flash on the poster with the report's account of Gemini 3.6/3.8 use and the repository default. Confirm whether to name a model version.
-- Confirm whether the report's 17-visit, 36-call webcam results are appropriate to publish as team-reported exploratory findings.
+### LLM output needs constraints.
+
+A vision model can confidently describe something that is not actually visible. We introduced structured responses and a guardrail that checks claim types and frame references. These checks improve traceability, but they do not guarantee that a claim is correct.
+
+### External model availability affects the workflow.
+
+Rate limits, service errors, and API quotas can interrupt investigations. We had to account for these constraints when selecting frames and limiting model calls.
+
+## Results and limitations
+
+ShelfSentinel demonstrates an end-to-end prototype connecting live video capture, computer vision, event detection, background investigation, and human-readable case review.
+
+We tested the complete workflow using a laptop webcam in a mock-store environment. We staged scenarios involving both ordinary shopping behavior and simulated theft, then ran them through the application. The system captured the video, processed the recording in the background, performed its investigation, and displayed the resulting case in the Streamlit dashboard.
+
+This allowed us to test more than individual components. We could observe how the different parts of the application worked together, from recording an interaction to reviewing its generated findings.
+
+The testing was conducted in a controlled mock-store environment with a limited number of participants and camera configurations. Although the footage was real webcam video, the scenarios were staged rather than recorded in an operating retail store. The results do not establish real-world theft-detection accuracy or suitability for deployment in an actual retail environment.
+
+## What I learned
+
+This project reinforced that building an AI-powered application involves much more than connecting a model to an API. The surrounding system, including data collection, event selection, tracking, validation, failure handling, and human review, has a major influence on whether the output is useful.
+
+It also demonstrated the importance of treating AI-generated observations as evidence to investigate, rather than facts to accept automatically.
+
