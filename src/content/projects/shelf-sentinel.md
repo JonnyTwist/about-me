@@ -52,6 +52,44 @@ The system processes video through several stages:
 
 YOLO11n-Pose detects people and estimates body keypoints, while ByteTrack associates detections across frames. This provides the system with approximate person locations and movement over time.
 
+<figure class="project-pose-figure">
+  <svg viewBox="0 0 180 240" role="img" aria-labelledby="pose-figure-title">
+    <title id="pose-figure-title">Illustrative human pose keypoints</title>
+    <g class="pose-bones">
+      <line x1="90" y1="48" x2="61" y2="63" />
+      <line x1="90" y1="48" x2="119" y2="63" />
+      <line x1="61" y1="63" x2="42" y2="96" />
+      <line x1="42" y1="96" x2="34" y2="128" />
+      <line x1="119" y1="63" x2="138" y2="96" />
+      <line x1="138" y1="96" x2="146" y2="128" />
+      <line x1="61" y1="63" x2="70" y2="130" />
+      <line x1="119" y1="63" x2="110" y2="130" />
+      <line x1="70" y1="130" x2="64" y2="177" />
+      <line x1="64" y1="177" x2="56" y2="218" />
+      <line x1="110" y1="130" x2="116" y2="177" />
+      <line x1="116" y1="177" x2="124" y2="218" />
+      <line x1="70" y1="130" x2="110" y2="130" />
+    </g>
+    <g class="pose-joints">
+      <circle cx="90" cy="27" r="15" />
+      <circle cx="90" cy="48" r="4" />
+      <circle cx="61" cy="63" r="4" />
+      <circle cx="119" cy="63" r="4" />
+      <circle cx="42" cy="96" r="4" />
+      <circle cx="138" cy="96" r="4" />
+      <circle cx="34" cy="128" r="4" />
+      <circle cx="146" cy="128" r="4" />
+      <circle cx="70" cy="130" r="4" />
+      <circle cx="110" cy="130" r="4" />
+      <circle cx="64" cy="177" r="4" />
+      <circle cx="116" cy="177" r="4" />
+      <circle cx="56" cy="218" r="4" />
+      <circle cx="124" cy="218" r="4" />
+    </g>
+  </svg>
+  <figcaption>A simplified illustration of the body keypoints estimated by the pose model.</figcaption>
+</figure>
+
 ### 2. Zone and event detection
 
 Defined shelf, counter, and exit zones provide context for interpreting movement. The system uses pose information and event logic to identify interactions such as reaching toward a shelf and leaving it.
@@ -80,6 +118,15 @@ A LangGraph workflow coordinates the investigation and sends selected, face-blur
 A guardrail checks the returned claims, including their supported claim types and frame references. The accepted findings are assembled into an investigation case with timestamps, a summary, and a review status.
 
 The resulting cases can be stored in SQLite and presented through a Streamlit dashboard for human review.
+
+<figure class="project-evidence-flow" aria-label="Evidence review flow">
+  <ol>
+    <li><strong>Check</strong><span>Claim type and frame reference</span></li>
+    <li><strong>Assemble</strong><span>Timestamp, summary, review status</span></li>
+    <li><strong>Review</strong><span>A person examines the case</span></li>
+  </ol>
+  <figcaption>Accepted observations become a case for human review.</figcaption>
+</figure>
 
 ## My contributions
 
