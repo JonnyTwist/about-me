@@ -16,11 +16,14 @@ const isShelfSentinel = project.id === 'shelf-sentinel';
   <article
     class="project-detail"
     data-project-motion={isShelfSentinel ? 'subtle' : undefined}
+    style={project.data.accentColor ? `--project-accent: ${project.data.accentColor}` : undefined}
   >
     <a class="back-link" href={`${base}#projects`}>← Back to projects</a>
     <header class="project-detail-header">
-      <div class="project-intro-grid">
-        <h1>{project.data.title}</h1>
+      <div class="project-intro">
+        <div class="project-title-panel">
+          <h1>{project.data.title}</h1>
+        </div>
         <div class="project-intro-copy">
           <p class="project-lede">{project.data.description}</p>
           {
@@ -231,7 +234,8 @@ const isShelfSentinel = project.id === 'shelf-sentinel';
           activeAnimation?.cancel();
           activeAnimation = undefined;
           flightRunning = false;
-          if (activeFlight) activeFlight.style.opacity = '0';
+          activeFlight?.remove();
+          activeFlight = undefined;
           document.querySelectorAll('.project-section-bookmark.is-stolen').forEach((bookmark) => {
             bookmark.classList.remove('is-stolen');
           });

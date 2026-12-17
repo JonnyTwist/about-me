@@ -1,5 +1,5 @@
 ---
-title: Shelf Sentinel
+title: ShelfSentinel
 description: An agentic video-based retail incident investigation prototype that combines computer vision and AI to organize potentially suspicious interactions into cases for human review.
 repository: https://github.com/aasmy/shelfsentinel
 featured: true
