@@ -23,6 +23,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    repository: z.url().optional(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
     technologies: z.array(z.string()).default([]),

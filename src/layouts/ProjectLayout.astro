@@ -9,46 +9,75 @@ interface Props {
 
 const { project } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const isShelfSentinel = project.id === 'shelf-sentinel';
 ---
 
 <BaseLayout title={`${project.data.title} · Portfolio`} description={project.data.description}>
   <article
     class="project-detail"
-    data-project-motion={project.id === 'shelf-sentinel' ? 'subtle' : undefined}
+    data-project-motion={isShelfSentinel ? 'subtle' : undefined}
   >
     <a class="back-link" href={`${base}#projects`}>← Back to projects</a>
     <header class="project-detail-header">
-      <p class="section-label">Project</p>
       <div class="project-intro-grid">
         <h1>{project.data.title}</h1>
         <div class="project-intro-copy">
           <p class="project-lede">{project.data.description}</p>
           {
             project.data.technologies.length > 0 && (
-              <p class="project-technologies">
-                {project.data.technologies.join(' · ')}
-              </p>
+              <ul class="project-technologies" aria-label="Technologies used">
+                {project.data.technologies.map((technology) => <li>{technology}</li>)}
+              </ul>
+            )
+          }
+          {
+            project.data.repository && (
+              <a class="project-repository" href={project.data.repository} target="_blank" rel="noreferrer">
+                View team repository on GitHub
+              </a>
             )
           }
         </div>
       </div>
     </header>
     {project.data.introMedia && <ProjectMedia media={project.data.introMedia} />}
-    <div
-      class="project-motion-control"
-      data-project-motion-control
-      role="group"
-      aria-label="Scroll animation style"
-      aria-describedby="project-motion-description"
-      hidden
-    >
-      <span class="project-motion-label">Scroll motion</span>
-      <button type="button" data-motion="subtle" aria-pressed="true">Subtle</button>
-      <button type="button" data-motion="heist" aria-pressed="false">Heist mode</button>
-      <span class="visually-hidden" id="project-motion-description">
-        Choose subtle alternating section reveals or a short decorative hand-and-bag animation.
-      </span>
-    </div>
+    {
+      isShelfSentinel && (
+        <>
+          <div
+            class="project-motion-control"
+            data-project-motion-control
+            role="group"
+            aria-label="Scroll animation style"
+            aria-describedby="project-motion-description"
+            hidden
+          >
+            <span class="project-motion-label">Scroll motion</span>
+            <button type="button" data-motion="subtle" aria-pressed="true">Subtle</button>
+            <button type="button" data-motion="heist" aria-pressed="false" disabled>Heist mode</button>
+            <span class="project-motion-note">Heist mode is available on wide screens.</span>
+            <span class="visually-hidden" id="project-motion-description">
+              Subtle mode alternates section reveals. Heist mode animates decorative bookmarks into a shopping bag on wide screens.
+            </span>
+          </div>
+          <aside class="project-heist-rail" data-heist-stage aria-hidden="true" hidden>
+            <svg class="project-heist-bag" viewBox="0 0 120 150" focusable="false">
+              <path class="heist-bag-body" d="M18 52h84l-8 86H26z" />
+              <path class="heist-bag-handle" d="M39 54V37a21 21 0 0 1 42 0v17" />
+              <path class="heist-bag-fold" d="m18 52 15 13h54l15-13" />
+              <g class="heist-bag-tags">
+                <path data-bag-tag d="M36 89h12v23H36z" />
+                <path data-bag-tag d="M51 81h12v23H51z" />
+                <path data-bag-tag d="M66 91h12v23H66z" />
+                <path data-bag-tag d="M81 82h12v23H81z" />
+                <path data-bag-tag d="M43 108h12v23H43z" />
+                <path data-bag-tag d="M70 108h12v23H70z" />
+              </g>
+            </svg>
+          </aside>
+        </>
+      )
+    }
     <div class="project-body">
       <slot />
     </div>
@@ -78,7 +107,9 @@ const base = import.meta.env.BASE_URL;
   const projectArticle = document.querySelector<HTMLElement>('.project-detail');
   const projectBody = document.querySelector<HTMLElement>('.project-body');
   const motionControl = document.querySelector<HTMLElement>('[data-project-motion-control]');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heistStage = document.querySelector<HTMLElement>('[data-heist-stage]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const heistViewport = window.matchMedia('(min-width: 90rem)');
 
   if (projectBody) {
     const bodyNodes = Array.from(projectBody.children);
@@ -111,57 +142,156 @@ const base = import.meta.env.BASE_URL;
           subsection.append(node);
         }
       }
+
+      section.querySelector('h2')?.prepend(Object.assign(document.createElement('span'), {
+        className: 'project-section-bookmark',
+        ariaHidden: 'true',
+      }));
     }
 
-    if (sections.length > 0 && !reducedMotion) {
-      if (projectArticle?.dataset.projectMotion) for (const section of sections) {
-        const doodle = document.createElement('span');
-        doodle.className = 'project-heist-doodle';
-        doodle.setAttribute('aria-hidden', 'true');
-        doodle.innerHTML = `
-          <svg viewBox="0 0 112 72" focusable="false">
-            <path class="heist-bag" d="M77 32h27v32H77zM83 32v-6c0-11 15-11 15 0v6" />
-            <rect class="heist-item" x="63" y="39" width="12" height="12" rx="1" />
-            <path class="heist-hand" d="M7 48c8-7 14-10 21-9l5-18c1-5 8-4 7 2l-2 12 6-21c2-5 8-3 6 2l-4 21 8-16c3-5 9-1 6 4l-7 17c6-8 12-5 9 1l-8 15c-4 8-13 12-23 9L9 61z" />
-          </svg>`;
-        section.append(doodle);
-      }
-
+    if (sections.length > 0) {
+      const viewedSections = new Set<HTMLElement>();
       const buttons = Array.from(
         motionControl?.querySelectorAll<HTMLButtonElement>('[data-motion]') ?? [],
       );
-      if (projectArticle?.dataset.projectMotion && motionControl && buttons.length > 0) {
+      const heistButton = buttons.find((button) => button.dataset.motion === 'heist');
+      const bagTags = Array.from(
+        heistStage?.querySelectorAll<SVGPathElement>('[data-bag-tag]') ?? [],
+      );
+      let motionMode: 'subtle' | 'heist' = 'subtle';
+      let collected = 0;
+      const flightQueue: Array<{ bookmark: HTMLElement; index: number }> = [];
+      let flightRunning = false;
+      let activeFlight: HTMLElement | undefined;
+      let activeAnimation: Animation | undefined;
+
+      const fillBag = (count: number) => {
+        bagTags.forEach((tag, index) => {
+          tag.classList.toggle('is-collected', index < Math.min(count, bagTags.length));
+        });
+      };
+
+      const runNextFlight = () => {
+        if (flightRunning || motionMode !== 'heist' || reducedMotion.matches || !heistViewport.matches) return;
+        const next = flightQueue.shift();
+        const bag = heistStage?.querySelector<SVGSVGElement>('.project-heist-bag');
+        if (!next || !bag) return;
+        const { bookmark, index } = next;
+
+        const start = bookmark.getBoundingClientRect();
+        const destination = bag.getBoundingClientRect();
+        if (!activeFlight) {
+          activeFlight = document.createElement('span');
+          activeFlight.className = 'project-heist-flight';
+          activeFlight.setAttribute('aria-hidden', 'true');
+          activeFlight.innerHTML = `
+            <svg viewBox="0 0 100 90" focusable="false">
+              <path class="heist-flight-hand" d="M72 72c-11 4-23-2-25-13l-3-17c-1-5 6-7 8-2l3 8-2-25c0-6 7-7 8-1l2 22 2-20c1-6 8-5 8 1l-1 22 5-17c2-6 9-3 7 3l-4 21c-2 9-5 14-8 18z" />
+            </svg>
+            <span class="project-heist-flight-tag"></span>`;
+          document.body.append(activeFlight);
+        }
+        const flight = activeFlight;
+        flight.style.left = `${start.left + start.width / 2}px`;
+        flight.style.top = `${start.top + start.height / 2}px`;
+        flight.style.opacity = '1';
+        flightRunning = true;
+
+        const deltaX = destination.left + destination.width / 2 - (start.left + start.width / 2);
+        const deltaY = destination.top + destination.height / 2 - (start.top + start.height / 2);
+        activeAnimation = flight.animate(
+          [
+            { transform: 'translate3d(110px, -8px, 0) rotate(12deg) scale(.82)', opacity: 0, offset: 0 },
+            { transform: 'translate3d(0, 0, 0) rotate(0) scale(1)', opacity: 1, offset: 0.2 },
+            { transform: `translate3d(${deltaX * 0.35}px, ${deltaY * 0.3}px, 0) rotate(-8deg) scale(.86)`, opacity: 1, offset: 0.55 },
+            { transform: `translate3d(${deltaX}px, ${deltaY}px, 0) rotate(8deg) scale(.5)`, opacity: 0.9, offset: 1 },
+          ],
+          { duration: 1350, easing: 'cubic-bezier(.22,.72,.24,1)', fill: 'forwards' },
+        );
+        bookmark.classList.add('is-stolen');
+        activeAnimation.onfinish = () => {
+          flight.style.opacity = '0';
+          collected = Math.max(collected, index + 1);
+          fillBag(collected);
+          activeAnimation = undefined;
+          flightRunning = false;
+          runNextFlight();
+        };
+      };
+
+      const setMotion = (mode: 'subtle' | 'heist') => {
+        motionMode = mode;
+        if (projectArticle) projectArticle.dataset.projectMotion = mode;
+        if (mode === 'heist') {
+          fillBag(viewedSections.size);
+          if (heistStage) heistStage.hidden = !heistViewport.matches || reducedMotion.matches;
+        } else {
+          if (heistStage) heistStage.hidden = true;
+          flightQueue.length = 0;
+          activeAnimation?.cancel();
+          activeAnimation = undefined;
+          flightRunning = false;
+          if (activeFlight) activeFlight.style.opacity = '0';
+          document.querySelectorAll('.project-section-bookmark.is-stolen').forEach((bookmark) => {
+            bookmark.classList.remove('is-stolen');
+          });
+          collected = 0;
+          fillBag(0);
+        }
+        for (const button of buttons) {
+          button.setAttribute('aria-pressed', String(button.dataset.motion === mode));
+        }
+      };
+
+      const updateMotionAvailability = () => {
+        if (motionControl) motionControl.hidden = reducedMotion.matches;
+        if (heistButton) heistButton.disabled = !heistViewport.matches || reducedMotion.matches;
+        if (reducedMotion.matches && motionMode === 'heist') setMotion('subtle');
+        if (heistStage) heistStage.hidden = motionMode !== 'heist' || !heistViewport.matches || reducedMotion.matches;
+      };
+
+      if (motionControl && buttons.length > 0 && projectArticle?.dataset.projectMotion) {
         motionControl.hidden = false;
         for (const button of buttons) {
           button.addEventListener('click', () => {
             const mode = button.dataset.motion;
-            if (mode !== 'subtle' && mode !== 'heist') return;
-            projectArticle.dataset.projectMotion = mode;
-            for (const option of buttons) {
-              option.setAttribute('aria-pressed', String(option === button));
+            if ((mode === 'subtle' || mode === 'heist') && !(mode === 'heist' && heistButton?.disabled)) {
+              setMotion(mode);
             }
           });
         }
+        updateMotionAvailability();
+        reducedMotion.addEventListener('change', updateMotionAvailability);
+        heistViewport.addEventListener('change', updateMotionAvailability);
       }
 
-      if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries, currentObserver) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              currentObserver.unobserve(entry.target);
+      if ('IntersectionObserver' in window && !reducedMotion.matches) {
+        document.documentElement.classList.add('js');
+        const observer = new IntersectionObserver(
+          (entries, currentObserver) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const section = entry.target as HTMLElement;
+              section.classList.add('is-visible');
+              viewedSections.add(section);
+              if (motionMode === 'heist') {
+                const bookmark = section.querySelector<HTMLElement>('.project-section-bookmark');
+                if (bookmark && !bookmark.classList.contains('is-stolen')) {
+                  flightQueue.push({ bookmark, index: sections.indexOf(section) });
+                  runNextFlight();
+                }
+              }
+              currentObserver.unobserve(section);
             }
-          }
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
-      );
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+        );
 
-      sections.forEach((section, index) => {
-        section.style.setProperty('--reveal-delay', `${Math.min(index * 70, 210)}ms`);
-        section.classList.add('scroll-reveal');
-        observer.observe(section);
-      });
+        sections.forEach((section, index) => {
+          section.style.setProperty('--section-order', String(index));
+          section.classList.add('scroll-reveal');
+          observer.observe(section);
+        });
       }
     }
   }

@@ -1,6 +1,7 @@
 ---
 title: Shelf Sentinel
 description: An agentic video-based retail incident investigation prototype that combines computer vision and AI to organize potentially suspicious interactions into cases for human review.
+repository: https://github.com/aasmy/shelfsentinel
 featured: true
 draft: false
 technologies:
@@ -33,8 +34,6 @@ Our approach combines computer vision with an AI investigation workflow. It iden
 
 The goal is to assist human investigation, not automatically determine whether someone has stolen something.
 
-[View the team repository on GitHub](https://github.com/aasmy/shelfsentinel).
-
 ## How it works
 
 The system processes video through several stages:
@@ -52,42 +51,13 @@ The system processes video through several stages:
 
 YOLO11n-Pose detects people and estimates body keypoints, while ByteTrack associates detections across frames. This provides the system with approximate person locations and movement over time.
 
-<figure class="project-pose-figure">
-  <svg viewBox="0 0 180 240" role="img" aria-labelledby="pose-figure-title">
-    <title id="pose-figure-title">Illustrative human pose keypoints</title>
-    <g class="pose-bones">
-      <line x1="90" y1="48" x2="61" y2="63" />
-      <line x1="90" y1="48" x2="119" y2="63" />
-      <line x1="61" y1="63" x2="42" y2="96" />
-      <line x1="42" y1="96" x2="34" y2="128" />
-      <line x1="119" y1="63" x2="138" y2="96" />
-      <line x1="138" y1="96" x2="146" y2="128" />
-      <line x1="61" y1="63" x2="70" y2="130" />
-      <line x1="119" y1="63" x2="110" y2="130" />
-      <line x1="70" y1="130" x2="64" y2="177" />
-      <line x1="64" y1="177" x2="56" y2="218" />
-      <line x1="110" y1="130" x2="116" y2="177" />
-      <line x1="116" y1="177" x2="124" y2="218" />
-      <line x1="70" y1="130" x2="110" y2="130" />
-    </g>
-    <g class="pose-joints">
-      <circle cx="90" cy="27" r="15" />
-      <circle cx="90" cy="48" r="4" />
-      <circle cx="61" cy="63" r="4" />
-      <circle cx="119" cy="63" r="4" />
-      <circle cx="42" cy="96" r="4" />
-      <circle cx="138" cy="96" r="4" />
-      <circle cx="34" cy="128" r="4" />
-      <circle cx="146" cy="128" r="4" />
-      <circle cx="70" cy="130" r="4" />
-      <circle cx="110" cy="130" r="4" />
-      <circle cx="64" cy="177" r="4" />
-      <circle cx="116" cy="177" r="4" />
-      <circle cx="56" cy="218" r="4" />
-      <circle cx="124" cy="218" r="4" />
-    </g>
-  </svg>
-  <figcaption>A simplified illustration of the body keypoints estimated by the pose model.</figcaption>
+<figure class="project-inline-media project-inline-media--pose">
+  <img
+    src="../../assets/projects/shelf-sentinel/pose-tracking.png"
+    alt="Shelf Sentinel's tracking interface with a person bounding box, pose keypoints, and shelf, counter, and exit zones over a video frame."
+    loading="lazy"
+  />
+  <figcaption>An example tracking frame with pose keypoints and configured zones.</figcaption>
 </figure>
 
 ### 2. Zone and event detection
@@ -105,6 +75,10 @@ Instead, the system uses detected events to identify relevant portions of a reco
 A LangGraph workflow coordinates the investigation and sends selected, face-blurred frames to a Gemini vision model. The model is asked to return structured observations tied to specific frames.
 
 <figure class="project-inline-media project-inline-media--privacy">
+  <div class="project-privacy-labels" aria-hidden="true">
+    <span>Original</span>
+    <span>Face blurred</span>
+  </div>
   <img
     src="../../assets/projects/shelf-sentinel/face_blurring.png"
     alt="Four camera views shown before and after face blurring: the unblurred views are on the left and the blurred views are on the right."
@@ -119,13 +93,13 @@ A guardrail checks the returned claims, including their supported claim types an
 
 The resulting cases can be stored in SQLite and presented through a Streamlit dashboard for human review.
 
-<figure class="project-evidence-flow" aria-label="Evidence review flow">
-  <ol>
-    <li><strong>Check</strong><span>Claim type and frame reference</span></li>
-    <li><strong>Assemble</strong><span>Timestamp, summary, review status</span></li>
-    <li><strong>Review</strong><span>A person examines the case</span></li>
-  </ol>
-  <figcaption>Accepted observations become a case for human review.</figcaption>
+<figure class="project-evidence-shot">
+  <img
+    src="../../assets/projects/shelf-sentinel/case-review.png"
+    alt="Shelf Sentinel's case-review interface showing review filters, case navigation, a selected event clip, and the case summary."
+    loading="lazy"
+  />
+  <figcaption>A screenshot of the project dashboard with a selected case and video evidence.</figcaption>
 </figure>
 
 ## My contributions
