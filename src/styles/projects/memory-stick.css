@@ -11,6 +11,8 @@
 }
 
 .project-detail[data-project-id="memory-stick"] .memory-stick-gallery figure {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   margin: 0;
   border: 1px solid var(--portfolio-border);
@@ -20,15 +22,40 @@
 .project-detail[data-project-id="memory-stick"] .memory-stick-gallery img {
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 539 / 573;
+  object-fit: cover;
 }
 
 .project-detail[data-project-id="memory-stick"] .memory-stick-gallery figcaption {
+  flex: 1;
   margin: 0;
   padding: 0.8rem;
   color: var(--portfolio-muted);
   font-size: 0.82rem;
   line-height: 1.5;
+}
+
+.project-detail[data-project-id="memory-stick"] .project-section--how-it-works > p,
+.project-detail[data-project-id="memory-stick"] .project-section--my-contributions > p:first-of-type,
+.project-detail[data-project-id="memory-stick"] .project-section--challenges-and-learning > p {
+  width: 100%;
+  max-width: none;
+}
+
+.project-detail[data-project-id="memory-stick"] .project-section--my-contributions > p:last-child {
+  margin-top: 1.5rem;
+  padding: 1.25rem 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--portfolio-border);
+}
+
+.project-detail[data-project-id="memory-stick"] .project-section--challenges-and-learning {
+  display: block;
+}
+
+.project-detail[data-project-id="memory-stick"] .project-section--challenges-and-learning > p {
+  margin-top: 1.25rem;
+  line-height: 1.85;
 }
 
 @media (max-width: 56rem) {
