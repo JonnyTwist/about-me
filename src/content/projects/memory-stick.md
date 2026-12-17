@@ -10,6 +10,11 @@ technologies:
   - Supabase
   - PostgreSQL
   - Tailwind CSS
+introMedia:
+  type: gif
+  src: assets/projects/memory-stick/memory-stick.gif
+  alt: Animated preview of the Memory Stick interface, beginning with the sign-in screen.
+  caption: A looping preview of the Memory Stick prototype.
 thumbnail:
   src: assets/projects/memory-stick/memory-note.jpg
   alt: Memory Stick's home screen, with a prompt to write down what made you happy today.

@@ -3,6 +3,11 @@
   --project-accent: #e3a9ae;
 }
 
+.project-detail[data-project-id="memory-stick"] > .project-media--gif {
+  width: min(100%, 80vh, 40.25rem);
+  margin-inline: auto;
+}
+
 .project-detail[data-project-id="memory-stick"] .memory-stick-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

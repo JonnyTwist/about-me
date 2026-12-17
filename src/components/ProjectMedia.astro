@@ -30,7 +30,7 @@ const src = `${base}${media.src}`;
         </button>
       </div>
     ) : (
-      <img src={src} alt={media.alt} loading="lazy" />
+      <img src={src} alt={media.alt} loading={media.type === 'gif' ? 'eager' : 'lazy'} />
     )
   }
   {media.caption && <figcaption>{media.caption}</figcaption>}
