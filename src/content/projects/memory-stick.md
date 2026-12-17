@@ -2,7 +2,6 @@
 title: Memory Stick
 description: A StormHacks prototype for capturing small moments of happiness as digital sticky notes and revisiting them later.
 repository: https://github.com/metalmind/Barley-Tea
-accentColor: "#E3A9AE"
 featured: false
 draft: false
 technologies:

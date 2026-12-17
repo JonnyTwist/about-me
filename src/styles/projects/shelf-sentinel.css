@@ -1,0 +1,191 @@
+
+
+.project-motion-control button:active {
+  transform: translateY(1px);
+}
+
+.project-motion-control button:focus-visible {
+  outline: 3px solid var(--portfolio-sky);
+  outline-offset: 3px;
+}
+
+.project-motion-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  color: var(--portfolio-muted);
+  font-size: 0.88rem;
+}
+
+.project-motion-control[hidden] {
+  display: none;
+}
+
+.project-motion-label {
+  margin-right: 0.25rem;
+}
+
+.project-motion-control button {
+  min-height: 2.6rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--portfolio-border);
+  background: transparent;
+  color: var(--portfolio-muted);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.project-motion-control button:hover:not(:disabled) {
+  border-color: var(--portfolio-accent);
+  color: var(--portfolio-text);
+}
+
+.project-motion-control button[aria-pressed="true"] {
+  border-color: var(--portfolio-accent);
+  color: var(--portfolio-text);
+}
+
+.project-motion-control button:disabled {
+  cursor: not-allowed;
+  color: var(--portfolio-muted);
+  opacity: 0.62;
+}
+
+.project-motion-note {
+  flex-basis: 100%;
+  color: var(--portfolio-muted);
+  font-size: 0.78rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.project-section-bookmark.is-stolen {
+  opacity: 0;
+  transform: translateX(0.5rem);
+}
+
+.project-heist-rail {
+  position: fixed;
+  z-index: 5;
+  top: 50%;
+  right: clamp(1rem, calc((100vw - var(--portfolio-page-width)) / 2 - 7.5rem), 4rem);
+  width: 7.5rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.project-heist-rail[hidden] {
+  display: none;
+}
+
+.project-heist-bag {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.heist-bag-body {
+  fill: var(--portfolio-surface);
+  stroke: var(--portfolio-sky);
+  stroke-width: 2;
+}
+
+.heist-bag-handle,
+.heist-bag-fold {
+  fill: none;
+  stroke: var(--portfolio-sky);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.heist-bag-tags path {
+  fill: var(--portfolio-background);
+  opacity: 0.18;
+  stroke: var(--portfolio-accent);
+  stroke-width: 2;
+  transition: fill 180ms ease, opacity 180ms ease;
+}
+
+.heist-bag-tags path.is-collected {
+  fill: var(--portfolio-accent);
+  opacity: 1;
+}
+
+.project-heist-flight {
+  position: fixed;
+  z-index: 10;
+  width: 6.25rem;
+  height: 5.625rem;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+
+.project-heist-flight svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.heist-flight-hand {
+  fill: var(--portfolio-hand);
+  stroke: var(--portfolio-hand-outline);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.project-heist-flight-tag {
+  position: absolute;
+  top: 1rem;
+  left: 0.2rem;
+  display: block;
+  width: 0.68rem;
+  height: 2.1rem;
+  background: var(--portfolio-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+}
+
+@media (min-width: 90rem) {
+  .project-motion-control .project-motion-note {
+    display: none;
+  }
+}
+
+@media (max-width: 89.999rem) {
+  .project-heist-rail {
+    display: none;
+  }
+
+  .project-heist-flight {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .project-motion-control button,
+.heist-bag-tags path {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .project-heist-rail,
+.project-heist-flight {
+    display: none !important;
+  }
+}

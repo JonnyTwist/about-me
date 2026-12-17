@@ -24,7 +24,6 @@ const projects = defineCollection({
     title: z.string(),
     description: z.string(),
     repository: z.url().optional(),
-    accentColor: z.string().regex(/^#[\da-fA-F]{6}$/).optional(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
     technologies: z.array(z.string()).default([]),

@@ -2,6 +2,9 @@
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import ProjectMedia from '../components/ProjectMedia.astro';
+import '../styles/projects.css';
+import '../styles/projects/memory-stick.css';
+import '../styles/projects/shelf-sentinel.css';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -15,8 +18,8 @@ const isShelfSentinel = project.id === 'shelf-sentinel';
 <BaseLayout title={`${project.data.title} · Portfolio`} description={project.data.description}>
   <article
     class="project-detail"
+    data-project-id={project.id}
     data-project-motion={isShelfSentinel ? 'subtle' : undefined}
-    style={project.data.accentColor ? `--project-accent: ${project.data.accentColor}` : undefined}
   >
     <a class="back-link" href={`${base}#projects`}>← Back to projects</a>
     <header class="project-detail-header">

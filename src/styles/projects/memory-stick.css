@@ -1,0 +1,45 @@
+
+.project-detail[data-project-id="memory-stick"] {
+  --project-accent: #e3a9ae;
+}
+
+.project-detail[data-project-id="memory-stick"] .memory-stick-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.project-detail[data-project-id="memory-stick"] .memory-stick-gallery figure {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--portfolio-border);
+  background: var(--portfolio-surface);
+}
+
+.project-detail[data-project-id="memory-stick"] .memory-stick-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-detail[data-project-id="memory-stick"] .memory-stick-gallery figcaption {
+  margin: 0;
+  padding: 0.8rem;
+  color: var(--portfolio-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 56rem) {
+
+  .project-detail[data-project-id="memory-stick"] .memory-stick-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 36rem) {
+  .project-detail[data-project-id="memory-stick"] .memory-stick-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,127 @@
+
+
+.hero {
+  display: flex;
+  min-height: min(70vh, 42rem);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: 5rem;
+}
+
+.section-label {
+  margin: 0 0 0.75rem;
+  color: var(--portfolio-accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.hero h1 {
+  max-width: 17ch;
+  margin: 0;
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.hero-note {
+  max-width: 38rem;
+  margin: 1.5rem 0 0;
+  color: var(--portfolio-muted);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.text-link {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 1.5rem;
+  color: var(--portfolio-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.content-section {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1.5fr);
+  gap: 2rem;
+  padding-block: clamp(3rem, 8vw, 6rem);
+  border-top: 1px solid var(--portfolio-border);
+  scroll-margin-top: 1rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.section-heading .section-label {
+  margin-bottom: 0.6rem;
+}
+
+.empty-state,
+.section-copy {
+  max-width: 42rem;
+  margin: 0;
+  color: var(--portfolio-muted);
+}
+
+.section-copy p {
+  margin: 0 0 1rem;
+}
+
+.project-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-list li {
+  border-bottom: 1px solid var(--portfolio-border);
+}
+
+.project-list li:first-child {
+  border-top: 1px solid var(--portfolio-border);
+}
+
+.project-link {
+  display: grid;
+  gap: 0.35rem;
+  padding-block: 1.1rem;
+  text-decoration: none;
+}
+
+.project-thumbnail {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 0.75rem;
+  background: var(--portfolio-surface);
+  object-fit: cover;
+}
+
+.project-title {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.project-description,
+.project-technologies {
+  color: var(--portfolio-muted);
+}
+
+.project-technologies {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+}
+
+.contact-section {
+  padding-bottom: 5rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
