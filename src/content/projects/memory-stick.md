@@ -63,7 +63,7 @@ I focused on getting the interface connected to its backend and making the saved
 - **Frontend components:** Implemented core interface components as part of the team build.
 - **Compatibility debugging:** Tracked down and fixed version-related bugs between the technologies we were integrating.
 
-The wider team built the full-stack prototype together, including the note-writing flow, backend data access, and visual design.
+The team built the full-stack prototype together, including the note-writing flow, backend data access, and visual design.
 
 ## Challenges and learning
 
