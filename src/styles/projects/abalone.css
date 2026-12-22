@@ -1,0 +1,159 @@
+/* Hallmark · v2.0.0 · project: Abalone · scope: monochrome project detail · signature: live gameplay at normal speed */
+/* Critique · shared cyan styling obscures the game's black-and-white identity; keep the shared layout and give Abalone a quiet, high-contrast board palette. */
+
+.project-detail[data-project-id="abalone"] {
+  --project-accent: var(--abalone-paper);
+  --abalone-paper: #f1f0eb;
+  --abalone-ink: #090a0a;
+  --abalone-muted: #c3c4c1;
+  --abalone-line: #454746;
+  --abalone-board: #111313;
+  --abalone-marble: #f7f6f1;
+  --abalone-marble-shadow: #4a4b49;
+}
+
+.project-detail[data-project-id="abalone"] .project-title-panel {
+  padding: clamp(1.75rem, 5vw, 4rem);
+  border: 0;
+  background: var(--abalone-paper);
+}
+
+.project-detail[data-project-id="abalone"] .project-title-panel h1 {
+  color: var(--abalone-ink);
+  font-size: clamp(4rem, 12vw, 9rem);
+  letter-spacing: -0.085em;
+}
+
+.project-detail[data-project-id="abalone"] .project-intro-copy {
+  padding-top: 0.5rem;
+}
+
+.project-detail[data-project-id="abalone"] .project-lede {
+  color: var(--abalone-muted);
+}
+
+.project-detail[data-project-id="abalone"] .project-technologies {
+  gap: 0.5rem;
+}
+
+.project-detail[data-project-id="abalone"] .project-technologies li {
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--abalone-line);
+  color: var(--abalone-paper);
+}
+
+.project-detail[data-project-id="abalone"] .project-repository {
+  border-color: var(--abalone-paper);
+  background: var(--abalone-paper);
+  color: var(--abalone-ink);
+}
+
+.project-detail[data-project-id="abalone"] .project-repository:hover {
+  border-color: var(--portfolio-text);
+  background: var(--portfolio-text);
+  color: var(--abalone-ink);
+}
+
+.project-detail[data-project-id="abalone"] .project-repository:focus-visible {
+  outline-color: var(--abalone-paper);
+}
+
+.project-detail[data-project-id="abalone"] .project-media video,
+.project-detail[data-project-id="abalone"] .project-media img {
+  border-color: var(--abalone-line);
+  background: var(--abalone-board);
+}
+
+.project-detail[data-project-id="abalone"] .project-media video {
+  aspect-ratio: 1500 / 1036;
+}
+
+.project-detail[data-project-id="abalone"] .project-media figcaption {
+  max-width: 76ch;
+  color: var(--abalone-muted);
+}
+
+.project-detail[data-project-id="abalone"] .project-section-bookmark {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex-basis: 0.8rem;
+  clip-path: none;
+  border: 2px solid var(--abalone-marble-shadow);
+  border-radius: 50%;
+  background: var(--abalone-marble);
+  box-shadow: 0 0 0 1px var(--abalone-marble);
+}
+
+.project-detail[data-project-id="abalone"] .project-body h3 {
+  color: var(--abalone-paper);
+}
+
+.project-detail[data-project-id="abalone"] .project-section--how-it-works {
+  border-left-color: var(--abalone-paper);
+  background: var(--abalone-board);
+}
+
+.project-detail[data-project-id="abalone"] .project-section--my-contributions > ul {
+  gap: 0 2rem;
+}
+
+.project-detail[data-project-id="abalone"] .project-section--my-contributions li {
+  padding: 1.15rem 0;
+  border: 0;
+  border-top: 1px solid var(--abalone-line);
+  background: transparent;
+}
+
+.project-detail[data-project-id="abalone"] .project-section--my-contributions strong {
+  color: var(--abalone-paper);
+}
+
+.project-detail[data-project-id="abalone"] .project-section--engineering-challenges > .project-subsection {
+  padding: 1.35rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--abalone-line);
+  background: transparent;
+}
+
+.project-detail[data-project-id="abalone"] .project-section--the-five-ai-approaches table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.project-detail[data-project-id="abalone"] .project-section--the-five-ai-approaches th,
+.project-detail[data-project-id="abalone"] .project-section--the-five-ai-approaches td {
+  min-width: 9rem;
+  padding: 0.9rem 1rem 0.9rem 0;
+  border-bottom: 1px solid var(--abalone-line);
+  vertical-align: top;
+}
+
+.project-detail[data-project-id="abalone"] .project-section--the-five-ai-approaches th {
+  color: var(--abalone-paper);
+  font-weight: 650;
+}
+
+.project-detail[data-project-id="abalone"] .project-section--the-five-ai-approaches td {
+  color: var(--abalone-muted);
+}
+
+.project-detail[data-project-id="abalone"] .project-section--the-five-ai-approaches td strong {
+  color: var(--abalone-paper);
+}
+
+.project-detail[data-project-id="abalone"] .project-gallery {
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+
+.project-detail[data-project-id="abalone"] .project-gallery .project-media {
+  margin-top: 0;
+}
+
+@media (max-width: 36rem) {
+  .project-detail[data-project-id="abalone"] .project-title-panel h1 {
+    font-size: clamp(3.25rem, 15vw, 5rem);
+  }
+}

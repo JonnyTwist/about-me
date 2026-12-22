@@ -8,6 +8,7 @@ interface Props {
 const { media } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const src = `${base}${media.src}`;
+const isAutoplayVideo = media.type === 'video' && media.autoplay === true;
 ---
 
 <figure class={`project-media project-media--${media.type}`}>
@@ -16,7 +17,11 @@ const src = `${base}${media.src}`;
       <div class="project-video-frame" data-project-video>
         <video
           controls
-          preload="metadata"
+          preload={isAutoplayVideo ? 'none' : 'metadata'}
+          muted={isAutoplayVideo}
+          loop={media.type === 'video' && media.loop === true}
+          playsinline={isAutoplayVideo}
+          data-autoplay={isAutoplayVideo ? 'true' : undefined}
           poster={media.poster ? `${base}${media.poster}` : undefined}
           aria-label={media.alt ?? media.caption ?? 'Project video'}
         >
@@ -42,14 +47,59 @@ const src = `${base}${media.src}`;
     const playButton = frame.querySelector('button');
     if (!video || !playButton) return;
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let userPaused = false;
+    let pausedByVisibility = false;
+
     playButton.addEventListener('click', () => {
       void video.play().catch(() => {
-        // Keep the button available if playback is blocked by the browser.
+        frame.dataset.autoplayStatus = 'blocked';
       });
     });
 
     video.addEventListener('playing', () => {
       playButton.hidden = true;
-    }, { once: true });
+      userPaused = false;
+    });
+
+    video.addEventListener('pause', () => {
+      playButton.hidden = false;
+      if (!pausedByVisibility && !reducedMotion.matches) userPaused = true;
+      pausedByVisibility = false;
+    });
+
+    const startAutoplay = () => {
+      if (video.dataset.autoplay !== 'true' || reducedMotion.matches || userPaused) return;
+      void video.play().catch(() => {
+        frame.dataset.autoplayStatus = 'blocked';
+      });
+    };
+
+    if (video.dataset.autoplay === 'true' && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            startAutoplay();
+          } else if (!video.paused) {
+            pausedByVisibility = true;
+            video.pause();
+          }
+        }
+      }, { threshold: 0.2 });
+      observer.observe(frame);
+    } else {
+      startAutoplay();
+    }
+
+    reducedMotion.addEventListener('change', () => {
+      if (video.dataset.autoplay !== 'true') return;
+      if (reducedMotion.matches && !video.paused) {
+        pausedByVisibility = true;
+        video.pause();
+      } else if (!reducedMotion.matches) {
+        const bounds = frame.getBoundingClientRect();
+        if (bounds.top < window.innerHeight && bounds.bottom > 0) startAutoplay();
+      }
+    });
   });
 </script>

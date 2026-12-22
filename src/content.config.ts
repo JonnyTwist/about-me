@@ -9,6 +9,8 @@ const media = z.discriminatedUnion('type', [
     alt: z.string().optional(),
     poster: z.string().optional(),
     caption: z.string().optional(),
+    autoplay: z.boolean().optional(),
+    loop: z.boolean().optional(),
   }),
   z.object({
     type: z.enum(['image', 'gif', 'diagram']),
